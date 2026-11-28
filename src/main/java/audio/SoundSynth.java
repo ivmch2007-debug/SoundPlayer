@@ -7,6 +7,7 @@ import javax.sound.sampled.SourceDataLine;
 
 public class SoundSynth {
 
+
     public void makeSound(WaveType type, int numberOfTimesFullFuncPerSec,
                           int durationMs) throws LineUnavailableException {
 
@@ -23,34 +24,43 @@ public class SoundSynth {
         );
 
         SourceDataLine sdl = AudioSystem.getSourceDataLine(af);
-        sdl.open();
-        sdl.start();
 
-        // Seleccionamos el tipo de onda mediante polimorfismo.
-        Waveform waveform = getWaveform(type);
+        try {
+            sdl.open();
+            sdl.start();
 
-        for (int i = 0; i < durationMs * (float) frequency / 1000; i++) {
+            // Seleccionamos el tipo de onda mediante polimorfismo.
+            Waveform waveform = getWaveform(type);
 
-            float numberOfSamplesToRepresentFullFunc =
-                    (float) frequency / numberOfTimesFullFuncPerSec;
+            for (int i = 0; i < durationMs * (float) frequency / 1000; i++) {
 
-            double phase = (i % numberOfSamplesToRepresentFullFunc)
-                    / numberOfSamplesToRepresentFullFunc;
+                float numberOfSamplesToRepresentFullFunc =
+                        (float) frequency / numberOfTimesFullFuncPerSec;
 
-            // Cada subclase calcula su propia forma de onda.
-            double value = waveform.generate(phase);
+                double phase = (i % numberOfSamplesToRepresentFullFunc)
+                        / numberOfSamplesToRepresentFullFunc;
 
-            short a = (short) (value * 32767);
+                // Cada subclase calcula su propia forma de onda.
+                double value = waveform.generate(phase);
 
-            buf[0] = (byte) (a & 0xFF);
-            buf[1] = (byte) (a >> 8);
+                short a = (short) (value * 32767);
 
-            sdl.write(buf, 0, 2);
+                buf[0] = (byte) (a & 0xFF);
+                buf[1] = (byte) (a >> 8);
+
+                sdl.write(buf, 0, 2);
+            }
+
+            sdl.drain();
+
+        } finally {
+            if (sdl.isOpen()) {
+                sdl.stop();
+                sdl.close();
+            }
         }
-
-        sdl.drain();
-        sdl.stop();
     }
+
 
     private Waveform getWaveform(WaveType type) {
         switch (type) {

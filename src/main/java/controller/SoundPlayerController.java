@@ -1,4 +1,3 @@
-
 package controller;
 
 import manager.LibraryManager;
@@ -10,7 +9,7 @@ import model.Playlist;
 import model.Note;
 import model.Mood;
 
-import view.ConsoleView;
+import view.SoundPlayerView;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -18,12 +17,12 @@ import javax.sound.sampled.LineUnavailableException;
 
 public class SoundPlayerController {
 
-    private final ConsoleView view;
+    private final SoundPlayerView view;
     private final LibraryManager library;
     private final PlaybackManager playback;
     private final AlbumGenerator albumGenerator;
 
-    public SoundPlayerController(ConsoleView view,
+    public SoundPlayerController(SoundPlayerView view,
                                  LibraryManager library,
                                  PlaybackManager playback,
                                  AlbumGenerator albumGenerator) {

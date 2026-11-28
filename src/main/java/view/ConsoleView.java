@@ -6,11 +6,7 @@ import model.Mood;
 import model.Playlist;
 import model.Song;
 
-/**
- * Vista de consola de SoundPlayer.
- * Solo muestra informacion y recoge datos; no accede a los DAO.
- */
-public class ConsoleView {
+public class ConsoleView implements SoundPlayerView {
 
     public static final String RESET = "\u001B[0m";
     public static final String RED = "\u001B[31m";
